@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+  <meta http-equiv="Pragma" content="no-cache">
+  <meta http-equiv="Expires" content="0">
+  <title>Scanova - Categories</title>
+
+  <!-- fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap"
+    rel="stylesheet">
+
+  <!-- favicon -->
+  <link id="appFavicon" rel="icon" type="image/svg+xml"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Ccircle cx='24' cy='24' r='20' stroke='%230284c7' stroke-width='3' fill='none'/%3E%3Ccircle cx='24' cy='24' r='6' fill='%2338bdf8'/%3E%3C/svg%3E">
+
+  <link rel="stylesheet" href="css/style.css?v=3.1">
+</head>
+
+<body>
+
+  <!-- navbar -->
+  <header class="top-navbar">
+    <div class="nav-brand" onclick="goToStep('categories')">
+      <div class="brand-symbol">
+        <svg width="34" height="34" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="apertureGradNav" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#0284c7" />
+              <stop offset="100%" stop-color="#0369a1" />
+            </linearGradient>
+            <linearGradient id="coreGradNav" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#38bdf8" />
+              <stop offset="100%" stop-color="#0284c7" />
+            </linearGradient>
+          </defs>
+          <circle cx="24" cy="24" r="21" stroke="#0284c7" stroke-width="2" stroke-dasharray="3 2" opacity="0.35" />
+          <circle cx="24" cy="24" r="17" stroke="url(#apertureGradNav)" stroke-width="2.5" />
+          <path d="M24 7L30 19M38.7 15.5L28.5 24M38.7 32.5L26 30M24 41L18 29M9.3 32.5L19.5 24M9.3 15.5L22 18"
+            stroke="url(#apertureGradNav)" stroke-width="2.2" stroke-linecap="round" />
+          <circle cx="24" cy="24" r="6" fill="url(#coreGradNav)" />
+          <circle cx="24" cy="24" r="2.5" fill="#ffffff" />
+          <line x1="24" y1="3" x2="24" y2="7" stroke="#0284c7" stroke-width="2.5" stroke-linecap="round" />
+          <line x1="24" y1="41" x2="24" y2="45" stroke="#0284c7" stroke-width="2.5" stroke-linecap="round" />
+          <line x1="3" y1="24" x2="7" y2="24" stroke="#0284c7" stroke-width="2.5" stroke-linecap="round" />
+          <line x1="41" y1="24" x2="45" y2="24" stroke="#0284c7" stroke-width="2.5" stroke-linecap="round" />
+        </svg>
+      </div>
+      <div class="brand-info">
+        <h1>Scanova</h1>
+      </div>
+    </div>
+
+    <div id="navUserActions" class="nav-user-actions" style="display: none;">
+      <a href="categories.html" class="btn-nav-link active" id="navBtnCategories">Categories</a>
+      <a href="history.html" class="btn-nav-link" id="navBtnHistory">Scan History</a>
+      <a href="stats.html" class="btn-nav-link" id="navBtnStats">Analytics & Stats</a>
+      <button class="btn-signout" onclick="handleLogout()">Sign Out</button>
+    </div>
+  </header>
+
+  <!-- main content -->
+  <main class="main-content-container">
+
+    <!-- categories -->
+    <section id="screen-categories" class="view-section active">
+      <div class="hub-header">
+        <div>
+          <h2>Medical Imaging Categories</h2>
+          <p>Select a clinical category below to upload a scan and generate an instant diagnostic classification report.</p>
+        </div>
+        <!-- auto detect button (detects scan type first before diagnosing) -->
+        <button type="button" class="btn-auto-detect" onclick="selectCategory('auto')">
+          <span>Auto Detect</span>
+        </button>
+      </div>
+
+      <!-- 4 medical scan category cards -->
+      <div class="categories-4-grid">
+
+        <!-- brain tumor -->
+        <div class="category-tile" onclick="selectCategory('brain_mri')">
+          <div class="tile-image-cover">
+            <img src="assets/images/brain_mri.jpg" alt="Brain Tumor MRI">
+          </div>
+          <div class="tile-content">
+            <h3 class="tile-title">Brain Tumor (MRI)</h3>
+            <p class="tile-desc">Classification of Glioma, Meningioma, Pituitary Tumor, and No Tumor (Normal brain
+              tissue).</p>
+            <button class="btn-tile-action">
+              <span>Select Category & Upload</span>
+              <span>→</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- bone fracture -->
+        <div class="category-tile" onclick="selectCategory('bone_xray')">
+          <div class="tile-image-cover">
+            <img src="assets/images/bone_xray.jpg" alt="Bone Fracture X-Ray">
+          </div>
+          <div class="tile-content">
+            <h3 class="tile-title">Bone Fracture (X-Ray)</h3>
+            <p class="tile-desc">Multi-region plain radiograph classification to detect Fractured vs Not Fractured bone
+              structures.</p>
+            <button class="btn-tile-action">
+              <span>Select Category & Upload</span>
+              <span>→</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- lung disease -->
+        <div class="category-tile" onclick="selectCategory('chest_xray')">
+          <div class="tile-image-cover">
+            <img src="assets/images/chest_xray.jpg" alt="Lung Disease Chest Radiograph">
+          </div>
+          <div class="tile-content">
+            <h3 class="tile-title">Lung Disease (Chest X-Ray)</h3>
+            <p class="tile-desc">Classification of Pneumonia, Tuberculosis, and Normal lungs.</p>
+            <button class="btn-tile-action">
+              <span>Select Category & Upload</span>
+              <span>→</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- kidney stone -->
+        <div class="category-tile" onclick="selectCategory('kidney_stone')">
+          <div class="tile-image-cover">
+            <img src="assets/images/kidney_stone.jpg" alt="Kidney Stone Renal CT">
+          </div>
+          <div class="tile-content">
+            <h3 class="tile-title">Kidney Stone (Renal CT)</h3>
+            <p class="tile-desc">Renal imaging classification to detect Kidney Stone (Nephrolithiasis) vs Non-Stone normal tissue.</p>
+            <button class="btn-tile-action">
+              <span>Select Category & Upload</span>
+              <span>→</span>
+            </button>
+          </div>
+        </div>
+
+      </div>
+
+    </section>
+
+  </main>
+
+  <!-- load category data and main app logic -->
+  <script src="js/data.js?v=5.0"></script>
+  <script src="js/app.js?v=5.0"></script>
+</body>
+
+</html>

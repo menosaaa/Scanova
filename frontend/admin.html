@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+  <meta http-equiv="Pragma" content="no-cache">
+  <meta http-equiv="Expires" content="0">
+  <title>Scanova - Admin Portal</title>
+
+  <!-- fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap"
+    rel="stylesheet">
+
+  <!-- favicon -->
+  <link id="appFavicon" rel="icon" type="image/svg+xml"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Ccircle cx='24' cy='24' r='20' stroke='%230284c7' stroke-width='3' fill='none'/%3E%3Ccircle cx='24' cy='24' r='6' fill='%2338bdf8'/%3E%3C/svg%3E">
+
+  <link rel="stylesheet" href="css/style.css?v=3.1">
+</head>
+
+<body>
+
+  <!-- navbar -->
+  <header class="top-navbar">
+    <div class="nav-brand" onclick="goToStep('admin')">
+      <div class="brand-symbol">
+        <svg width="34" height="34" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="apertureGradNav" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#0284c7" />
+              <stop offset="100%" stop-color="#0369a1" />
+            </linearGradient>
+            <linearGradient id="coreGradNav" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#38bdf8" />
+              <stop offset="100%" stop-color="#0284c7" />
+            </linearGradient>
+          </defs>
+          <circle cx="24" cy="24" r="21" stroke="#0284c7" stroke-width="2" stroke-dasharray="3 2" opacity="0.35" />
+          <circle cx="24" cy="24" r="17" stroke="url(#apertureGradNav)" stroke-width="2.5" />
+          <path d="M24 7L30 19M38.7 15.5L28.5 24M38.7 32.5L26 30M24 41L18 29M9.3 32.5L19.5 24M9.3 15.5L22 18"
+            stroke="url(#apertureGradNav)" stroke-width="2.2" stroke-linecap="round" />
+          <circle cx="24" cy="24" r="6" fill="url(#coreGradNav)" />
+          <circle cx="24" cy="24" r="2.5" fill="#ffffff" />
+          <line x1="24" y1="3" x2="24" y2="7" stroke="#0284c7" stroke-width="2.5" stroke-linecap="round" />
+          <line x1="24" y1="41" x2="24" y2="45" stroke="#0284c7" stroke-width="2.5" stroke-linecap="round" />
+          <line x1="3" y1="24" x2="7" y2="24" stroke="#0284c7" stroke-width="2.5" stroke-linecap="round" />
+          <line x1="41" y1="24" x2="45" y2="24" stroke="#0284c7" stroke-width="2.5" stroke-linecap="round" />
+        </svg>
+      </div>
+      <div class="brand-info">
+        <h1>Scanova</h1>
+      </div>
+    </div>
+
+    <div id="navUserActions" class="nav-user-actions" style="display: none;">
+      <a href="categories.html" class="btn-nav-link" id="navBtnCategories">Categories</a>
+      <a href="history.html" class="btn-nav-link" id="navBtnHistory">Scan History</a>
+      <a href="stats.html" class="btn-nav-link" id="navBtnStats">Analytics & Stats</a>
+      <button class="btn-signout" onclick="handleLogout()">Sign Out</button>
+    </div>
+  </header>
+
+  <!-- main content -->
+  <main class="main-content-container">
+
+    <!-- admin portal -->
+    <section id="screen-admin" class="view-section active">
+      <div class="admin-header-bar">
+        <div>
+          <h2>Admin Portal — Registered Doctors</h2>
+        </div>
+        <div style="display: flex; align-items: center; gap: 12px; flex-wrap: wrap;">
+          <button type="button" class="btn-auto-detect" onclick="openAddDoctorModal()">
+            <span>+ Add New Doctor</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- table of all registered doctors (filled by renderAdminDoctors in app.js) -->
+      <div class="simple-history-card">
+        <div class="simple-table-wrapper">
+          <table class="simple-history-table">
+            <thead>
+              <tr>
+                <th>Doctor Name</th>
+                <th>Username</th>
+                <th>Email</th>
+                <th>Specialty</th>
+                <th>Registered Date</th>
+                <th style="text-align: right;">Actions</th>
+              </tr>
+            </thead>
+            <tbody id="adminDoctorsTableBody">
+              <!-- populated via js -->
+            </tbody>
+          </table>
+          <div id="adminDoctorsEmpty" class="simple-empty-state" style="display: none;">
+            <p>No registered doctors found.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- add doctor modal -->
+  <div id="addDoctorModal" class="modal-backdrop" style="display: none;" onclick="closeModalOnBackdrop(event)">
+    <div class="modal-card">
+      <div class="modal-header">
+        <div style="display: flex; align-items: center; gap: 8px;">
+          <span style="font-size: 20px;">🩺</span>
+          <h3>Register New Doctor</h3>
+        </div>
+        <button type="button" class="btn-modal-close" onclick="closeAddDoctorModal()">&times;</button>
+      </div>
+
+      <form id="addDoctorForm" onsubmit="handleCreateDoctor(event)">
+        <div class="modal-body">
+          <div class="modal-form-group">
+            <label for="newDoctorFullName">Full Name <span class="required-star">*</span></label>
+            <input type="text" id="newDoctorFullName" required placeholder="e.g. Dr. Tariq Hassan">
+          </div>
+
+          <div class="modal-form-row">
+            <div class="modal-form-group">
+              <label for="newDoctorUsername">Username <span class="required-star">*</span></label>
+              <input type="text" id="newDoctorUsername" required placeholder="e.g. dr.tariq">
+            </div>
+            <div class="modal-form-group">
+              <label for="newDoctorSpecialty">Specialty</label>
+              <input type="text" id="newDoctorSpecialty" placeholder="e.g. Radiology, Neurology">
+            </div>
+          </div>
+
+          <div class="modal-form-group">
+            <label for="newDoctorEmail">Email Address <span class="required-star">*</span></label>
+            <input type="email" id="newDoctorEmail" required placeholder="tariq@scanova.ai">
+          </div>
+
+          <div class="modal-form-group">
+            <label for="newDoctorPassword">Password <span class="required-star">*</span></label>
+            <input type="password" id="newDoctorPassword" required minlength="4" placeholder="Enter password">
+          </div>
+
+          <div id="doctorFormError" class="modal-error-banner" style="display: none;"></div>
+        </div>
+
+        <div class="modal-footer">
+          <button type="button" class="btn-standard" onclick="closeAddDoctorModal()">Cancel</button>
+          <button type="submit" class="btn-primary-action" id="btnSaveDoctor">Create Doctor</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- load category data and main app logic -->
+  <script src="js/data.js?v=5.0"></script>
+  <script src="js/app.js?v=5.0"></script>
+</body>
+
+</html>

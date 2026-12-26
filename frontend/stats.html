@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+  <meta http-equiv="Pragma" content="no-cache">
+  <meta http-equiv="Expires" content="0">
+  <title>Scanova - Clinical Analytics & Platform Statistics</title>
+
+  <!-- fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap"
+    rel="stylesheet">
+
+  <!-- favicon -->
+  <link id="appFavicon" rel="icon" type="image/svg+xml"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Ccircle cx='24' cy='24' r='20' stroke='%230284c7' stroke-width='3' fill='none'/%3E%3Ccircle cx='24' cy='24' r='6' fill='%2338bdf8'/%3E%3C/svg%3E">
+
+  <link rel="stylesheet" href="css/style.css?v=3.1">
+  <!-- load Chart.js for dashboard graphs -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+<body>
+
+  <!-- navbar -->
+  <header class="top-navbar">
+    <div class="nav-brand" onclick="goToStep('categories')">
+      <div class="brand-symbol">
+        <svg width="34" height="34" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="apertureGradNav" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#0284c7" />
+              <stop offset="100%" stop-color="#0369a1" />
+            </linearGradient>
+            <linearGradient id="coreGradNav" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#38bdf8" />
+              <stop offset="100%" stop-color="#0284c7" />
+            </linearGradient>
+          </defs>
+          <circle cx="24" cy="24" r="21" stroke="#0284c7" stroke-width="2" stroke-dasharray="3 2" opacity="0.35" />
+          <circle cx="24" cy="24" r="17" stroke="url(#apertureGradNav)" stroke-width="2.5" />
+          <path d="M24 7L30 19M38.7 15.5L28.5 24M38.7 32.5L26 30M24 41L18 29M9.3 32.5L19.5 24M9.3 15.5L22 18"
+            stroke="url(#apertureGradNav)" stroke-width="2.2" stroke-linecap="round" />
+          <circle cx="24" cy="24" r="6" fill="url(#coreGradNav)" />
+          <circle cx="24" cy="24" r="2.5" fill="#ffffff" />
+          <line x1="24" y1="3" x2="24" y2="7" stroke="#0284c7" stroke-width="2.5" stroke-linecap="round" />
+          <line x1="24" y1="41" x2="24" y2="45" stroke="#0284c7" stroke-width="2.5" stroke-linecap="round" />
+          <line x1="3" y1="24" x2="7" y2="24" stroke="#0284c7" stroke-width="2.5" stroke-linecap="round" />
+          <line x1="41" y1="24" x2="45" y2="24" stroke="#0284c7" stroke-width="2.5" stroke-linecap="round" />
+        </svg>
+      </div>
+      <div class="brand-info">
+        <h1>Scanova</h1>
+      </div>
+    </div>
+
+    <div id="navUserActions" class="nav-user-actions">
+      <a href="categories.html" class="btn-nav-link" id="navBtnCategories">Categories</a>
+      <a href="history.html" class="btn-nav-link" id="navBtnHistory">Scan History</a>
+      <a href="stats.html" class="btn-nav-link active" id="navBtnStats">Analytics & Stats</a>
+      <button class="btn-signout" onclick="handleLogout()">Sign Out</button>
+    </div>
+  </header>
+
+  <!-- main content -->
+  <main class="main-content-container">
+
+    <!-- stats -->
+    <section id="screen-stats" class="view-section active">
+      <a href="categories.html" class="btn-nav-back">
+        <span>←</span>
+        <span>Return to Categories</span>
+      </a>
+
+      <div class="stats-page-header">
+        <div>
+          <h2>Clinical Analytics & Platform Statistics</h2>
+          <p>Real-time insights across enrolled patients, diagnostic classifications, neural model performance, and demographic correlations.</p>
+        </div>
+      </div>
+
+      <!-- kpi cards -->
+      <div class="stats-kpi-grid">
+        <div class="kpi-card">
+          <div class="kpi-details">
+            <div class="kpi-value" id="kpiTotalScans">--</div>
+            <div class="kpi-label">Total Diagnostic Scans</div>
+            <div class="kpi-subtext" id="kpiScansRatio">Loading statistics...</div>
+          </div>
+        </div>
+
+        <div class="kpi-card">
+          <div class="kpi-details">
+            <div class="kpi-value" id="kpiTotalPatients">--</div>
+            <div class="kpi-label">Enrolled Patients</div>
+            <div class="kpi-subtext" id="kpiGenderRatio">Loading demographics...</div>
+          </div>
+        </div>
+
+        <div class="kpi-card">
+          <div class="kpi-details">
+            <div class="kpi-value" id="kpiAvgConfidence">--</div>
+            <div class="kpi-label">Mean Model Confidence</div>
+            <div class="kpi-subtext">Across 4 Deep Learning Modalities</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- charts -->
+      <div class="stats-charts-grid">
+
+        <!-- modality chart -->
+        <div class="chart-card">
+          <div class="chart-card-header">
+            <div>
+              <h3>Scans by Clinical Modality</h3>
+              <div class="chart-subtitle">Distribution across diagnostic imaging domains</div>
+            </div>
+          </div>
+          <div class="chart-canvas-wrapper">
+            <canvas id="chartModality"></canvas>
+          </div>
+        </div>
+
+        <!-- normal vs abnormal chart -->
+        <div class="chart-card">
+          <div class="chart-card-header">
+            <div>
+              <h3>Pathological Findings vs Normal</h3>
+              <div class="chart-subtitle">Normal vs abnormal detection outcomes per category</div>
+            </div>
+          </div>
+          <div class="chart-canvas-wrapper">
+            <canvas id="chartOutcomes"></canvas>
+          </div>
+        </div>
+
+        <!-- patient age demographics chart -->
+        <div class="chart-card">
+          <div class="chart-card-header">
+            <div>
+              <h3>Patient Age Demographics</h3>
+              <div class="chart-subtitle">Enrolled patient distribution across age brackets</div>
+            </div>
+          </div>
+          <div class="chart-canvas-wrapper">
+            <canvas id="chartDemographics"></canvas>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- linked demographic & sickness correlation charts -->
+      <div class="correlation-charts-grid">
+
+        <!-- sickness by age group -->
+        <div class="chart-card">
+          <div class="chart-card-header">
+            <div>
+              <h3>Sickness by Patient Age Range</h3>
+              <div class="chart-subtitle">Diagnosed conditions across age brackets (0–14, 15–24, 25–44, 45–59, 60–74, 75+)</div>
+            </div>
+          </div>
+          <div class="chart-canvas-wrapper">
+            <canvas id="chartAgeCorrelation"></canvas>
+          </div>
+        </div>
+
+        <!-- sickness by gender -->
+        <div class="chart-card">
+          <div class="chart-card-header">
+            <div>
+              <h3>Sickness by Patient Gender</h3>
+              <div class="chart-subtitle">Male vs Female distribution per diagnosed condition</div>
+            </div>
+          </div>
+          <div class="chart-canvas-wrapper">
+            <canvas id="chartGenderCorrelation"></canvas>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- demographic sickness breakdown table -->
+      <div class="correlation-table-card">
+        <div class="correlation-table-header">
+          <div>
+            <h3>Demographic & Disease Findings</h3>
+            <div class="chart-subtitle">Detailed breakdown linking diagnosed sicknesses to patient age and gender</div>
+          </div>
+          <div class="correlation-filter-wrap">
+            <label for="correlationCategoryFilter">Filter Condition:</label>
+            <select id="correlationCategoryFilter" class="correlation-select" onchange="onCorrelationCategoryChange()">
+              <option value="all">All Diagnosed Sicknesses</option>
+              <option value="bone_xray">Bone Fracture (X-Ray)</option>
+              <option value="brain_mri">Brain Tumor (MRI)</option>
+              <option value="chest_xray">Lung Disease (Chest X-Ray)</option>
+              <option value="kidney_stone">Kidney Stone (Renal CT)</option>
+            </select>
+            <div id="correlationSummaryBadge" class="correlation-summary-badge">
+              Active Cohort Analysis
+            </div>
+          </div>
+        </div>
+        <div class="simple-table-wrapper">
+          <table class="simple-history-table">
+            <thead>
+              <tr>
+                <th>Diagnosed Pathology</th>
+                <th>Category</th>
+                <th>Total Cases</th>
+                <th>Gender Breakdown</th>
+                <th>Primary Age Cohort</th>
+                <th>Average Age</th>
+              </tr>
+            </thead>
+            <tbody id="correlationTableBody">
+              <!-- rendered via js -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+    </section>
+
+  </main>
+
+  <!-- load category data and main app logic -->
+  <script src="js/data.js?v=5.0"></script>
+  <script src="js/app.js?v=5.0"></script>
+</body>
+
+</html>
+

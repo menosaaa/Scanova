@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+  <meta http-equiv="Pragma" content="no-cache">
+  <meta http-equiv="Expires" content="0">
+  <title>Scanova - Upload Scan</title>
+
+  <!-- fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap"
+    rel="stylesheet">
+
+  <!-- favicon -->
+  <link id="appFavicon" rel="icon" type="image/svg+xml"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Ccircle cx='24' cy='24' r='20' stroke='%230284c7' stroke-width='3' fill='none'/%3E%3Ccircle cx='24' cy='24' r='6' fill='%2338bdf8'/%3E%3C/svg%3E">
+
+  <link rel="stylesheet" href="css/style.css?v=3.1">
+</head>
+
+<body>
+
+  <!-- navbar -->
+  <header class="top-navbar">
+    <div class="nav-brand" onclick="goToStep('categories')">
+      <div class="brand-symbol">
+        <svg width="34" height="34" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="apertureGradNav" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#0284c7" />
+              <stop offset="100%" stop-color="#0369a1" />
+            </linearGradient>
+            <linearGradient id="coreGradNav" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#38bdf8" />
+              <stop offset="100%" stop-color="#0284c7" />
+            </linearGradient>
+          </defs>
+          <circle cx="24" cy="24" r="21" stroke="#0284c7" stroke-width="2" stroke-dasharray="3 2" opacity="0.35" />
+          <circle cx="24" cy="24" r="17" stroke="url(#apertureGradNav)" stroke-width="2.5" />
+          <path d="M24 7L30 19M38.7 15.5L28.5 24M38.7 32.5L26 30M24 41L18 29M9.3 32.5L19.5 24M9.3 15.5L22 18"
+            stroke="url(#apertureGradNav)" stroke-width="2.2" stroke-linecap="round" />
+          <circle cx="24" cy="24" r="6" fill="url(#coreGradNav)" />
+          <circle cx="24" cy="24" r="2.5" fill="#ffffff" />
+          <line x1="24" y1="3" x2="24" y2="7" stroke="#0284c7" stroke-width="2.5" stroke-linecap="round" />
+          <line x1="24" y1="41" x2="24" y2="45" stroke="#0284c7" stroke-width="2.5" stroke-linecap="round" />
+          <line x1="3" y1="24" x2="7" y2="24" stroke="#0284c7" stroke-width="2.5" stroke-linecap="round" />
+          <line x1="41" y1="24" x2="45" y2="24" stroke="#0284c7" stroke-width="2.5" stroke-linecap="round" />
+        </svg>
+      </div>
+      <div class="brand-info">
+        <h1>Scanova</h1>
+      </div>
+    </div>
+
+    <div id="navUserActions" class="nav-user-actions" style="display: none;">
+      <a href="categories.html" class="btn-nav-link active" id="navBtnCategories">Categories</a>
+      <a href="history.html" class="btn-nav-link" id="navBtnHistory">Scan History</a>
+      <a href="stats.html" class="btn-nav-link" id="navBtnStats">Analytics & Stats</a>
+      <button class="btn-signout" onclick="handleLogout()">Sign Out</button>
+    </div>
+  </header>
+
+  <!-- main content -->
+  <main class="main-content-container">
+
+    <!-- upload -->
+    <section id="screen-upload" class="view-section active">
+      <button class="btn-nav-back" onclick="goToStep('categories')">
+        <span>←</span>
+        <span>Return to Categories</span>
+      </button>
+
+      <div class="upload-workspace-card">
+        <div class="upload-card-header">
+          <h2 id="uploadCategoryTitle">Upload Brain Tumor MRI Scan</h2>
+          <p id="uploadCategoryDesc">Drag and drop your medical image file to run neural classification.</p>
+        </div>
+
+        <!-- patient selector -->
+        <div class="patient-select-panel" id="patientSelectPanel">
+          <div class="patient-select-header">
+            <div>
+              <label for="patientSelectDropdown" class="patient-select-label">
+                <span class="required-star">*</span> Select Patient:
+              </label>
+              <div class="patient-select-hint">Every diagnostic scan must be assigned to a patient record.</div>
+            </div>
+            <button type="button" class="btn-new-patient" onclick="openNewPatientModal()">
+              <svg width="14" height="14" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2.5">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 4.5v15m7.5-7.5h-15" />
+              </svg>
+              <span>New Patient</span>
+            </button>
+          </div>
+
+          <div class="patient-select-row">
+            <select id="patientSelectDropdown" class="patient-dropdown" onchange="onPatientSelectChange()">
+              <option value="">-- Choose Patient (Required) --</option>
+            </select>
+          </div>
+          <div id="patientRequiredWarning" class="patient-warning-banner" style="display: none;">
+            ⚠️ Please select a patient before uploading or running the scan.
+          </div>
+        </div>
+
+        <!-- dropzone -->
+        <div class="full-drag-drop-area" id="mainDropZone">
+          <div class="dropzone-idle-content" id="dropzoneIdleContent">
+            <svg class="drop-icon-svg" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="1.5">
+              <path stroke-linecap="round" stroke-linejoin="round"
+                d="M12 16.5V9.75m0 0l3 3m-3-3l-3 3M6.75 19.5a4.5 4.5 0 01-1.41-8.775 5.25 5.25 0 0110.233-2.33 3 3 0 013.758 3.848A3.752 3.752 0 0118 19.5H6.75z" />
+            </svg>
+            <div class="drop-primary-prompt">Drag and drop medical scan here, or click to browse</div>
+          </div>
+          <!-- loading spinner shown while AI runs (minimum 1 second) -->
+          <div class="dropzone-spinner-wrap" id="dropzoneSpinner" style="display: none;">
+            <div class="scan-spinner-circle"></div>
+          </div>
+          <input type="file" id="fileInput" class="file-input-invisible" accept="image/*,.dcm">
+        </div>
+      </div>
+
+    </section>
+
+  </main>
+
+  <!-- add patient modal -->
+  <div id="newPatientModal" class="modal-backdrop" style="display: none;" onclick="closeModalOnBackdrop(event)">
+    <div class="modal-card">
+      <div class="modal-header">
+        <div style="display: flex; align-items: center; gap: 8px;">
+          <span style="font-size: 20px;">👤</span>
+          <h3>Register New Patient</h3>
+        </div>
+        <button type="button" class="btn-modal-close" onclick="closeNewPatientModal()">&times;</button>
+      </div>
+
+      <form id="newPatientForm" onsubmit="handleCreatePatient(event)">
+        <div class="modal-body">
+          <div class="modal-form-group">
+            <label for="newPatientName">Patient Full Name <span class="required-star">*</span></label>
+            <input type="text" id="newPatientName" required placeholder="e.g. أحمد المجالي / Ahmad Al-Majali">
+          </div>
+
+          <div class="modal-form-row">
+            <div class="modal-form-group">
+              <label for="newPatientAge">Age</label>
+              <input type="number" id="newPatientAge" min="0" max="130" placeholder="e.g. 42">
+            </div>
+            <div class="modal-form-group">
+              <label for="newPatientGender">Gender</label>
+              <select id="newPatientGender">
+                <option value="Female">Female</option>
+                <option value="Male">Male</option>
+                <option value="Other">Other</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="modal-form-row">
+            <div class="modal-form-group">
+              <label for="newPatientCode">Patient ID / MRN (Optional)</label>
+              <input type="text" id="newPatientCode" placeholder="e.g. PT-9921 (Auto if blank)">
+            </div>
+            <div class="modal-form-group">
+              <label for="newPatientPhone">Contact Phone (Jordan)</label>
+              <input type="tel" id="newPatientPhone" placeholder="+962 7 9123 4567">
+            </div>
+          </div>
+
+          <div class="modal-form-group">
+            <label for="newPatientNotes">Clinical Background / Notes</label>
+            <textarea id="newPatientNotes" rows="2"
+              placeholder="السيرة المرضية وملاحظات الطبيب / Clinical notes..."></textarea>
+          </div>
+
+          <div id="patientFormError" class="modal-error-banner" style="display: none;"></div>
+        </div>
+
+        <div class="modal-footer">
+          <button type="button" class="btn-standard" onclick="closeNewPatientModal()">Cancel</button>
+          <button type="submit" class="btn-primary-action" id="btnSavePatient">Save Patient</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- load category data and main app logic -->
+  <script src="js/data.js?v=5.0"></script>
+  <script src="js/app.js?v=5.0"></script>
+</body>
+
+</html>

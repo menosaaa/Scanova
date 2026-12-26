@@ -1,0 +1,27 @@
+{
+  "classes": [
+    {
+      "index": 0,
+      "category": "bone_xray",
+      "title": "Bone"
+    },
+    {
+      "index": 1,
+      "category": "brain_mri",
+      "title": "Brain"
+    },
+    {
+      "index": 2,
+      "category": "chest_xray",
+      "title": "Lung"
+    },
+    {
+      "index": 3,
+      "category": "kidney_stone",
+      "title": "Kidney"
+    }
+  ],
+  "test_accuracy": 1.0,
+  "train_samples": 3200,
+  "test_samples": 800
+}

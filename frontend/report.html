@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+  <meta http-equiv="Pragma" content="no-cache">
+  <meta http-equiv="Expires" content="0">
+  <title>Scanova - Diagnostic Report</title>
+
+  <!-- fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap"
+    rel="stylesheet">
+
+  <!-- favicon -->
+  <link id="appFavicon" rel="icon" type="image/svg+xml"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Ccircle cx='24' cy='24' r='20' stroke='%230284c7' stroke-width='3' fill='none'/%3E%3Ccircle cx='24' cy='24' r='6' fill='%2338bdf8'/%3E%3C/svg%3E">
+
+  <link rel="stylesheet" href="css/style.css?v=3.1">
+</head>
+
+<body>
+
+  <!-- navbar -->
+  <header class="top-navbar">
+    <div class="nav-brand" onclick="goToStep('categories')">
+      <div class="brand-symbol">
+        <svg width="34" height="34" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="apertureGradNav" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#0284c7" />
+              <stop offset="100%" stop-color="#0369a1" />
+            </linearGradient>
+            <linearGradient id="coreGradNav" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#38bdf8" />
+              <stop offset="100%" stop-color="#0284c7" />
+            </linearGradient>
+          </defs>
+          <circle cx="24" cy="24" r="21" stroke="#0284c7" stroke-width="2" stroke-dasharray="3 2" opacity="0.35" />
+          <circle cx="24" cy="24" r="17" stroke="url(#apertureGradNav)" stroke-width="2.5" />
+          <path d="M24 7L30 19M38.7 15.5L28.5 24M38.7 32.5L26 30M24 41L18 29M9.3 32.5L19.5 24M9.3 15.5L22 18"
+            stroke="url(#apertureGradNav)" stroke-width="2.2" stroke-linecap="round" />
+          <circle cx="24" cy="24" r="6" fill="url(#coreGradNav)" />
+          <circle cx="24" cy="24" r="2.5" fill="#ffffff" />
+          <line x1="24" y1="3" x2="24" y2="7" stroke="#0284c7" stroke-width="2.5" stroke-linecap="round" />
+          <line x1="24" y1="41" x2="24" y2="45" stroke="#0284c7" stroke-width="2.5" stroke-linecap="round" />
+          <line x1="3" y1="24" x2="7" y2="24" stroke="#0284c7" stroke-width="2.5" stroke-linecap="round" />
+          <line x1="41" y1="24" x2="45" y2="24" stroke="#0284c7" stroke-width="2.5" stroke-linecap="round" />
+        </svg>
+      </div>
+      <div class="brand-info">
+        <h1>Scanova</h1>
+      </div>
+    </div>
+
+    <div id="navUserActions" class="nav-user-actions" style="display: none;">
+      <a href="categories.html" class="btn-nav-link active" id="navBtnCategories">Categories</a>
+      <a href="history.html" class="btn-nav-link" id="navBtnHistory">Scan History</a>
+      <a href="stats.html" class="btn-nav-link" id="navBtnStats">Analytics & Stats</a>
+      <button class="btn-signout" onclick="handleLogout()">Sign Out</button>
+    </div>
+  </header>
+
+  <!-- main content -->
+  <main class="main-content-container">
+
+    <!-- report -->
+    <section id="screen-report" class="view-section active">
+      <button class="btn-nav-back" onclick="goToStep('categories')">
+        <span>←</span>
+        <span>Analyze Another Medical Scan</span>
+      </button>
+
+      <div class="report-workspace-card">
+
+        <!-- patient banner -->
+        <div class="patient-report-meta" id="reportPatientMeta">
+          <div class="patient-report-profile">
+            <div class="patient-avatar-icon">👤</div>
+            <div>
+              <div class="patient-report-name" id="reportPatientName">--</div>
+              <div class="patient-report-sub" id="reportPatientSub">--</div>
+            </div>
+          </div>
+          <div class="patient-report-badge">
+            <span class="patient-status-pill">Assigned Patient Record</span>
+          </div>
+        </div>
+
+        <!-- diagnosis banner -->
+        <div class="diagnosis-banner-box" id="resultBanner">
+          <div class="banner-left-info">
+            <span class="banner-tag">Predicted Classification</span>
+            <div class="banner-condition-title" id="reportConditionName">--</div>
+          </div>
+          <div class="banner-right-score">
+            <div class="banner-prob-number" id="reportConfidence">--%</div>
+            <div class="banner-prob-label">Prediction Confidence</div>
+          </div>
+        </div>
+
+        <!-- patient medical history in report -->
+        <div class="report-clinical-history-box" id="reportClinicalHistoryBox">
+          <div class="report-history-header">
+            <div style="display: flex; align-items: center; gap: 6px;">
+              <svg width="16" height="16" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2"
+                style="color: var(--primary-blue);">
+                <path stroke-linecap="round" stroke-linejoin="round"
+                  d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+              </svg>
+              <strong>Patient Clinical History & Risk Factors</strong>
+            </div>
+            <div class="psm-history-actions">
+              <span id="reportHistorySaveStatus" class="psm-save-status" style="display: none;">✓ Saved</span>
+              <button type="button" id="btnSaveReportHistory" class="btn-save-history" onclick="saveReportPatientHistory()">Save</button>
+            </div>
+          </div>
+          <textarea id="reportPatientHistoryContent" class="psm-history-textarea" rows="2"
+            placeholder="Enter patient medical history & risk factors (e.g. smoker, diabetes, prior injuries)..."></textarea>
+        </div>
+
+        <!-- scan notes in report -->
+        <div class="report-clinical-history-box" id="reportScanNotesBox" style="border-left-color: #10b981;">
+          <div class="report-history-header">
+            <div style="display: flex; align-items: center; gap: 6px;">
+              <svg width="16" height="16" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2"
+                style="color: #10b981;">
+                <path stroke-linecap="round" stroke-linejoin="round"
+                  d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z" />
+              </svg>
+              <strong>Scan Notes & Clinical Findings</strong>
+            </div>
+            <div class="psm-history-actions">
+              <span id="reportNotesSaveStatus" class="psm-save-status" style="display: none;">✓ Saved</span>
+              <button type="button" id="btnSaveReportNotes" class="btn-save-history" onclick="saveReportScanNotes()">Save</button>
+            </div>
+          </div>
+          <textarea id="reportScanNotesContent" class="psm-history-textarea" rows="2"
+            placeholder="Enter scan notes / clinical findings..."></textarea>
+        </div>
+
+        <!-- scan image -->
+        <div class="report-single-container">
+          <div class="viewport-title-row">
+            <h3>Uploaded Medical Scan</h3>
+            <span id="reportSampleSource" class="sample-source-pill" style="display: none;"></span>
+          </div>
+          <div class="viewport-frame-large">
+            <img id="reportOriginalImage" src="assets/images/bone_xray.jpg" alt="Uploaded Medical Scan">
+          </div>
+        </div>
+
+        <!-- action buttons -->
+        <div class="report-bottom-bar">
+          <div style="font-size: 12px; color: var(--text-muted);">
+            Status: Classification Complete
+          </div>
+          <div style="display: flex; gap: 10px; align-items: center; flex-wrap: wrap;">
+            <button class="btn-standard" onclick="goToStep('categories')">Select Another Category</button>
+            <a href="history.html" class="btn-standard"
+              style="text-decoration: none; display: inline-flex; align-items: center;">
+              <svg width="15" height="15" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2"
+                style="vertical-align: text-bottom; margin-right: 4px;">
+                <path stroke-linecap="round" stroke-linejoin="round"
+                  d="M12 6v6h4.5m4.5 0a9 9 0 11-18 0 9 9 0 0118 0z" />
+              </svg>
+              View in Scan History
+            </a>
+            <button class="btn-primary-action" onclick="window.print()">Print / Save PDF Report</button>
+          </div>
+        </div>
+
+      </div>
+
+    </section>
+
+  </main>
+
+  <!-- load category data and main app logic -->
+  <script src="js/data.js?v=5.0"></script>
+  <script src="js/app.js?v=5.0"></script>
+</body>
+
+</html>

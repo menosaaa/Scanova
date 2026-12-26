@@ -1,0 +1,20 @@
+# Environment variables & secrets
+.env
+*.env
+!.env.example
+
+# Python cache
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+
+# OS & editor files
+.DS_Store
+Thumbs.db
+
+# Large image datasets & model weights
+datasets/
+backend/models/*.pt
+
